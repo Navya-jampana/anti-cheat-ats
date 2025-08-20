@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Interview Integrity Helper",
+  "version": "0.1",
+  "permissions": ["tabs", "activeTab", "scripting", "storage", "clipboardRead"],
+  "host_permissions": ["http://localhost:7860/*", "https://*/*"],
+  "background": { "service_worker": "bg.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*", "https://teams.microsoft.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": { "default_popup": "popup.html" }
+}

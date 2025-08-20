@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reviewer Console</title>
+</head>
+<body>
+  <h1>Reviewer Console</h1>
+  <button onclick="load()">Load Events</button>
+  <pre id="out"></pre>
+  <script>
+    async function load() {
+      const resp = await fetch("/finalize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: "demo-session" })
+      });
+      const data = await resp.json();
+      document.getElementById("out").textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
